@@ -2,7 +2,7 @@
 {
     public class EntidadeBase
     {
-        public Guid Id { get; private set; } = Guid.NewGuid();
+        public Guid Id { get; set; } = Guid.NewGuid();
         public bool Ativo { get; private set; }
         public DateTime DataCriacao { get; private set; }
 

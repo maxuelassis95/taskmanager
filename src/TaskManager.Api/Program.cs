@@ -1,5 +1,9 @@
 using Microsoft.EntityFrameworkCore;
 using TaskManager.Infrastructure.Data;
+using TaskManager.Application.Services;
+using TaskManager.Application.Interfaces;
+using TaskManager.Domain.Interfaces;
+using TaskManager.Infraestructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +23,12 @@ builder.Services.AddDbContext<TaskManagerContext>(options => {
     );
 
 });
+
+// registra services no container de injeção de dependencias
+builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+
+// registra repositories no container de injeção de dependencias
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 
 var app = builder.Build();
 
