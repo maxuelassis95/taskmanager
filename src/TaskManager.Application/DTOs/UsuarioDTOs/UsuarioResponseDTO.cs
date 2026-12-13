@@ -1,6 +1,8 @@
-﻿namespace TaskManager.Application.DTOs
+﻿using System.Globalization;
+
+namespace TaskManager.Application.DTOs.UsuarioDTOs
 {
-    public class UsuarioDTO
+    public class UsuarioResponseDTO
     {
 
         public Guid Id { get; set; }
