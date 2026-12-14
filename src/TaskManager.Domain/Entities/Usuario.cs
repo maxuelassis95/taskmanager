@@ -11,8 +11,9 @@ namespace TaskManager.Domain.Entities
 
         // Propriedade de navageção precisa ser tipo ICollection e ser inicializada
         public ICollection<Tarefa> Tarefas { get; set; } = new List<Tarefa>();
-        public Usuario(Guid id, bool ativo, DateTime dataCriacao, string nome, 
-            string email, string senha) : base (id, ativo, dataCriacao)
+        
+        // Construtor de criação, recebe apenas 3 parametros e o restante cria de forma manual
+        public Usuario(string nome, string email, string senha)
         {
             if(email.IsWhiteSpace())
             {
@@ -24,14 +25,25 @@ namespace TaskManager.Domain.Entities
                 throw new EmailOuSenhaInvalidoException("Senha inválida");
             }
 
-            if(Nome.IsWhiteSpace())
+            if(nome.IsWhiteSpace())
             {
                 throw new ArgumentException("Nome incorreto");
             }
+
+            Nome = nome;
+            Email = email;
 
             var hashSenha = BC.BCrypt.HashPassword(senha);
 
             Senha = hashSenha;
         }
+
+        // Construtor de Response, recebe os parametros, mas não exibe dados sensiveis
+        private Usuario(Guid id, bool ativo, DateTime dataCriacao, string nome, string email) : base(id, ativo, dataCriacao)
+        {
+            Nome = nome;
+            Email = email;
+        }
+
     }
 }
