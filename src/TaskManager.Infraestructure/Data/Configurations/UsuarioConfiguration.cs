@@ -12,6 +12,9 @@ namespace TaskManager.Infrastructure.Data.Configurations
             builder.ToTable("usuarios");
             builder.HasKey(u => u.Id);
 
+            builder.Property(u => u.Id)
+                .ValueGeneratedNever();
+
             builder.HasMany<Tarefa>(u => u.Tarefas)
                 .WithOne(t => t.Usuario)
                 .HasForeignKey(t => t.UsuarioId)
